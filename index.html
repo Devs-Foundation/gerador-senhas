@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerador de Senhas — Dev's Foundation</title>
-<meta name="description" content="Gerador de senhas seguro que corre 100% no teu dispositivo. Funciona offline. Código aberto — Dev's Foundation.">
+<title>Password Generator — Dev's Foundation</title>
+<meta name="description" content="Secure password generator that runs 100% in your browser. Works offline. Open source — Dev's Foundation.">
 <style>
-  :root{--bg:#050505;--panel:#111;--line:#2a2a2a;--tx:#f4f4f4;--tx2:#9a9a9a;--wa:#fff}
+  :root{--panel:#111;--line:#2a2a2a;--tx:#f4f4f4;--tx2:#9a9a9a;--wa:#fff}
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100vh;display:flex;justify-content:center;align-items:center;
     background:radial-gradient(1000px 500px at 50% -10%,#1a1a1a 0%,rgba(0,0,0,0) 60%),linear-gradient(180deg,#0a0a0a,#050505);
     color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:20px}
-  .card{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center}
+  .card{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center;position:relative}
+  #lang{position:absolute;top:16px;right:16px;background:#000;color:var(--tx);border:1px solid var(--line);border-radius:7px;padding:5px 7px;font-size:12px;cursor:pointer}
   .logo{width:52px;height:52px;margin:0 auto 12px;display:block}
   h1{font-size:20px;font-weight:600;letter-spacing:.3px}
   .sub{color:var(--tx2);font-size:12.5px;margin:5px 0 20px}
@@ -26,49 +27,73 @@
   .opt{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx);cursor:pointer}
   .opt input{accent-color:#fff}
   .btns{display:flex;gap:9px;margin-top:18px}
-  button{flex:1;padding:12px;border-radius:9px;border:1px solid var(--wa);background:var(--wa);color:#000;font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
+  button.act{flex:1;padding:12px;border-radius:9px;border:1px solid var(--wa);background:var(--wa);color:#000;font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
   button.ghost{background:#000;color:var(--wa)}
-  button:hover{opacity:.85;transform:translateY(-1px)}
+  button.act:hover{opacity:.85;transform:translateY(-1px)}
   .foot{color:#666;font-size:11px;margin-top:18px;line-height:1.6}
   .foot a{color:#8a8a8a;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="card">
+  <select id="lang" onchange="setLang(this.value)"></select>
   <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.4"/><path d="M12 17.4V19"/>
   </svg>
-  <h1>Gerador de Senhas</h1>
-  <div class="sub">Seguro · corre 100% no teu dispositivo · funciona offline</div>
+  <h1 id="t-title">Password Generator</h1>
+  <div class="sub" id="t-sub"></div>
 
-  <div id="pw">clica em Gerar</div>
+  <div id="pw"></div>
 
   <div class="bar"><i id="bar"></i></div>
   <div class="meta"><span id="label">—</span><span id="bits"></span></div>
 
-  <div class="row"><label>Tamanho: <b id="lenVal">20</b></label><input type="range" id="len" min="8" max="64" value="20"></div>
+  <div class="row"><label><span id="t-size">Length:</span> <b id="lenVal">20</b></label><input type="range" id="len" min="8" max="64" value="20"></div>
 
   <div class="opts">
-    <label class="opt"><input type="checkbox" id="lower" checked> minúsculas (a-z)</label>
-    <label class="opt"><input type="checkbox" id="upper" checked> MAIÚSCULAS (A-Z)</label>
-    <label class="opt"><input type="checkbox" id="digits" checked> números (0-9)</label>
-    <label class="opt"><input type="checkbox" id="symbols" checked> símbolos (!@#…)</label>
-    <label class="opt"><input type="checkbox" id="noAmb"> evitar ambíguos (I l 1 O 0)</label>
+    <label class="opt"><input type="checkbox" id="lower" checked> <span id="t-lower"></span></label>
+    <label class="opt"><input type="checkbox" id="upper" checked> <span id="t-upper"></span></label>
+    <label class="opt"><input type="checkbox" id="digits" checked> <span id="t-digits"></span></label>
+    <label class="opt"><input type="checkbox" id="symbols" checked> <span id="t-symbols"></span></label>
+    <label class="opt"><input type="checkbox" id="noAmb"> <span id="t-noamb"></span></label>
   </div>
 
   <div class="btns">
-    <button onclick="gen()">Gerar</button>
-    <button class="ghost" onclick="copyPw(this)">Copiar</button>
+    <button class="act" id="t-gen" onclick="gen()">Generate</button>
+    <button class="act ghost" id="t-copy" onclick="copyPw(this)">Copy</button>
   </div>
 
-  <div class="foot">
-    Gerado com <b>crypto.getRandomValues</b> (aleatoriedade segura). Nada sai do teu browser — sem servidor, sem tracking.<br>
-    Código aberto · <a href="https://devs.foundation">Dev's Foundation</a>
-  </div>
+  <div class="foot"><span id="t-foot1"></span><br><a href="https://devs.foundation" id="t-foot2"></a> · Dev's Foundation</div>
 </div>
 
 <script>
-  // inteiro seguro em [0,max) sem viés de módulo (rejection sampling)
+  const I18N={
+    en:{title:"Password Generator",sub:"Secure · runs 100% on your device · works offline",ph:"click Generate",size:"Length:",lower:"lowercase (a-z)",upper:"UPPERCASE (A-Z)",digits:"digits (0-9)",symbols:"symbols (!@#…)",noamb:"avoid ambiguous (I l 1 O 0)",gen:"Generate",copy:"Copy",copied:"copied!",pick:"pick at least 1 type",bits:"bits of entropy",str:["weak","fair","strong","very strong"],foot1:"Generated with crypto.getRandomValues (secure randomness). Nothing leaves your browser — no server, no tracking.",foot2:"Open source"},
+    pt:{title:"Gerador de Senhas",sub:"Seguro · corre 100% no teu dispositivo · funciona offline",ph:"clica em Gerar",size:"Tamanho:",lower:"minúsculas (a-z)",upper:"MAIÚSCULAS (A-Z)",digits:"números (0-9)",symbols:"símbolos (!@#…)",noamb:"evitar ambíguos (I l 1 O 0)",gen:"Gerar",copy:"Copiar",copied:"copiado!",pick:"escolhe pelo menos 1 tipo",bits:"bits de entropia",str:["fraca","razoável","forte","muito forte"],foot1:"Gerado com crypto.getRandomValues (aleatoriedade segura). Nada sai do teu browser — sem servidor, sem tracking.",foot2:"Código aberto"},
+    es:{title:"Generador de Contraseñas",sub:"Seguro · funciona 100% en tu dispositivo · sin conexión",ph:"pulsa Generar",size:"Tamaño:",lower:"minúsculas (a-z)",upper:"MAYÚSCULAS (A-Z)",digits:"números (0-9)",symbols:"símbolos (!@#…)",noamb:"evitar ambiguos (I l 1 O 0)",gen:"Generar",copy:"Copiar",copied:"¡copiado!",pick:"elige al menos 1 tipo",bits:"bits de entropía",str:["débil","aceptable","fuerte","muy fuerte"],foot1:"Generado con crypto.getRandomValues (aleatoriedad segura). Nada sale de tu navegador — sin servidor, sin seguimiento.",foot2:"Código abierto"},
+    fr:{title:"Générateur de mots de passe",sub:"Sécurisé · fonctionne 100% sur ton appareil · hors ligne",ph:"clique sur Générer",size:"Taille :",lower:"minuscules (a-z)",upper:"MAJUSCULES (A-Z)",digits:"chiffres (0-9)",symbols:"symboles (!@#…)",noamb:"éviter les ambigus (I l 1 O 0)",gen:"Générer",copy:"Copier",copied:"copié !",pick:"choisis au moins 1 type",bits:"bits d'entropie",str:["faible","correct","fort","très fort"],foot1:"Généré avec crypto.getRandomValues (aléa sécurisé). Rien ne quitte ton navigateur — sans serveur, sans traçage.",foot2:"Open source"},
+    de:{title:"Passwort-Generator",sub:"Sicher · läuft 100% auf deinem Gerät · offline",ph:"auf Generieren klicken",size:"Länge:",lower:"Kleinbuchstaben (a-z)",upper:"GROSSBUCHSTABEN (A-Z)",digits:"Ziffern (0-9)",symbols:"Symbole (!@#…)",noamb:"mehrdeutige vermeiden (I l 1 O 0)",gen:"Generieren",copy:"Kopieren",copied:"kopiert!",pick:"mindestens 1 Typ wählen",bits:"Bit Entropie",str:["schwach","mäßig","stark","sehr stark"],foot1:"Erzeugt mit crypto.getRandomValues (sichere Zufälligkeit). Nichts verlässt deinen Browser — kein Server, kein Tracking.",foot2:"Open Source"},
+    zh:{title:"密码生成器",sub:"安全 · 100% 在你的设备上运行 · 可离线使用",ph:"点击生成",size:"长度：",lower:"小写字母 (a-z)",upper:"大写字母 (A-Z)",digits:"数字 (0-9)",symbols:"符号 (!@#…)",noamb:"避免易混字符 (I l 1 O 0)",gen:"生成",copy:"复制",copied:"已复制！",pick:"至少选择 1 种类型",bits:"位熵",str:["弱","一般","强","非常强"],foot1:"使用 crypto.getRandomValues（安全随机）生成。数据不离开你的浏览器——无服务器，无追踪。",foot2:"开源"}
+  };
+  const NAMES={en:"English",pt:"Português",es:"Español",fr:"Français",de:"Deutsch",zh:"中文"};
+  let T=I18N.en, LANG="en";
+
+  function setLang(l){
+    LANG=I18N[l]?l:"en"; T=I18N[LANG];
+    try{localStorage.setItem("keygen_lang",LANG);}catch(e){}
+    document.documentElement.lang=LANG;
+    document.getElementById("lang").value=LANG;
+    const S=(id,v)=>document.getElementById(id).textContent=v;
+    S("t-title",T.title);S("t-sub",T.sub);S("t-size",T.size);
+    S("t-lower",T.lower);S("t-upper",T.upper);S("t-digits",T.digits);S("t-symbols",T.symbols);S("t-noamb",T.noamb);
+    S("t-gen",T.gen);S("t-copy",T.copy);S("t-foot1",T.foot1);S("t-foot2",T.foot2);
+    gen();
+  }
+  function buildLangSelect(){
+    const s=document.getElementById("lang");
+    ["en","pt","de","es","fr","zh"].forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=NAMES[l];s.appendChild(o);});
+  }
+
   function randInt(max){
     const a=new Uint32Array(1), limit=Math.floor(0x100000000/max)*max;
     let x; do{ crypto.getRandomValues(a); x=a[0]; } while(x>=limit);
@@ -83,29 +108,31 @@
   }
   function gen(){
     const n=+len.value, g=groups();
-    if(!g.length){ pw.textContent='escolhe pelo menos 1 tipo'; bar.style.width='0'; label.textContent='—'; bits.textContent=''; return; }
+    if(!g.length){ pw.textContent=T.pick; bar.style.width='0'; label.textContent='—'; bits.textContent=''; return; }
     const all=g.join(''), out=[];
-    g.forEach(s=>out.push(s[randInt(s.length)]));                 // garante 1 de cada tipo escolhido
+    g.forEach(s=>out.push(s[randInt(s.length)]));
     while(out.length<n) out.push(all[randInt(all.length)]);
-    for(let i=out.length-1;i>0;i--){ const j=randInt(i+1); [out[i],out[j]]=[out[j],out[i]]; } // baralhar (Fisher-Yates seguro)
+    for(let i=out.length-1;i>0;i--){ const j=randInt(i+1); [out[i],out[j]]=[out[j],out[i]]; }
     pw.textContent=out.slice(0,n).join('');
     strength(n, all.length);
   }
   function strength(length,pool){
-    const b=Math.round(length*Math.log2(pool||1)); bits.textContent=b+' bits de entropia';
-    let l,c,w; if(b<40){l='fraca';c='#e05555';w=25;} else if(b<60){l='razoável';c='#e0a020';w=50;}
-    else if(b<80){l='forte';c='#3fae4f';w=78;} else {l='muito forte';c='#2ecc71';w=100;}
-    label.textContent=l; bar.style.width=w+'%'; bar.style.background=c;
+    const b=Math.round(length*Math.log2(pool||1)); bits.textContent=b+' '+T.bits;
+    let i,c,w; if(b<40){i=0;c='#e05555';w=25;} else if(b<60){i=1;c='#e0a020';w=50;} else if(b<80){i=2;c='#3fae4f';w=78;} else {i=3;c='#2ecc71';w=100;}
+    label.textContent=T.str[i]; bar.style.width=w+'%'; bar.style.background=c;
   }
   function copyPw(btn){
     const t=pw.textContent; if(!t||t.length<4) return;
-    const ok=()=>{ const o=btn.textContent; btn.textContent='copiado!'; setTimeout(()=>btn.textContent=o,1200); };
+    const ok=()=>{ const o=btn.textContent; btn.textContent=T.copied; setTimeout(()=>btn.textContent=o,1200); };
     if(navigator.clipboard){ navigator.clipboard.writeText(t).then(ok).catch(fallback); } else fallback();
     function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
       try{ document.execCommand('copy'); ok(); }catch(e){} document.body.removeChild(ta); }
   }
   len.addEventListener('input',()=>lenVal.textContent=len.value);
-  gen();
+
+  buildLangSelect();
+  let start="en"; try{start=localStorage.getItem("keygen_lang")||(navigator.language||"en").slice(0,2);}catch(e){}
+  setLang(I18N[start]?start:"en");
 </script>
 </body>
 </html>

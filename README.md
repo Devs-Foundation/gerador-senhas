@@ -1,7 +1,10 @@
-# Gerador de Senhas — Dev's Foundation
+> 🌐 **English** · [Português](README.pt.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md)
 
-A **secure, single-file password generator** that runs 100% in your browser.
-Works **offline** (just open the file) and **online** (host it anywhere). No server, no tracking.
+# Password Generator — Dev's Foundation
+
+A **secure, single-file password generator** that runs 100% in your browser. Works **offline** (just open the file) and **online** (host it anywhere). No server, no tracking.
+
+<p align="center"><img src="preview.jpg" alt="Password Generator — Dev's Foundation" width="340"></p>
 
 **Live:** https://devs-foundation.github.io/gerador-senhas/
 
@@ -9,20 +12,17 @@ Works **offline** (just open the file) and **online** (host it anywhere). No ser
 
 - 🔒 **Cryptographically secure randomness** — uses `crypto.getRandomValues`, never `Math.random`
 - No modulo bias (rejection sampling)
-- Length **8–64**; choose lowercase / UPPERCASE / digits / symbols
-- Option to **avoid ambiguous characters** (`I l 1 O 0`)
+- Length **8–64**; lowercase / UPPERCASE / digits / symbols; option to avoid ambiguous (`I l 1 O 0`)
 - Guarantees at least one of each selected type + secure shuffle (Fisher–Yates)
-- **Strength meter** (entropy in bits)
-- One-click copy
+- Strength meter (entropy in bits) · one-click copy
+- **6-language interface** (EN · PT · ES · FR · DE · ZH)
 - **Zero server, zero tracking** — everything runs on your device
 
-## Use it offline
+## How to use
 
-Download **`index.html`** and open it in any browser. That's it — no install, no internet needed.
+**Offline:** download `index.html` and open it in any browser. No install, no internet needed.
 
-## Use it online
-
-It's a single static file — drop it on any host (GitHub Pages, Netlify, your own server) and it just works.
+**Online:** it is a single static file — drop it on any host and it just works.
 
 ## License
 
