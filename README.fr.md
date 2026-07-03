@@ -6,7 +6,7 @@ Un **générateur de mots de passe sécurisé, en un seul fichier**, qui fonctio
 
 <p align="center"><img src="preview.jpg" alt="Générateur de mots de passe — Dev's Foundation" width="340"></p>
 
-**En ligne:** https://devs-foundation.github.io/gerador-senhas/
+**En ligne:** https://devs-foundation.github.io/password-generator/
 
 ## Fonctionnalités
 

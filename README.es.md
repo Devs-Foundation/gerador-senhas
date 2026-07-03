@@ -6,7 +6,7 @@ Un **generador de contraseñas seguro, de un solo archivo**, que funciona 100% e
 
 <p align="center"><img src="preview.jpg" alt="Generador de Contraseñas — Dev's Foundation" width="340"></p>
 
-**En vivo:** https://devs-foundation.github.io/gerador-senhas/
+**En vivo:** https://devs-foundation.github.io/password-generator/
 
 ## Características
 

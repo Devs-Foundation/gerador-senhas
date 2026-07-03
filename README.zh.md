@@ -6,7 +6,7 @@
 
 <p align="center"><img src="preview.jpg" alt="密码生成器 — Dev's Foundation" width="340"></p>
 
-**在线:** https://devs-foundation.github.io/gerador-senhas/
+**在线:** https://devs-foundation.github.io/password-generator/
 
 ## 功能
 

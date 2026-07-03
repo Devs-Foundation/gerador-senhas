@@ -6,7 +6,7 @@ A **secure, single-file password generator** that runs 100% in your browser. Wor
 
 <p align="center"><img src="preview.jpg" alt="Password Generator — Dev's Foundation" width="340"></p>
 
-**Live:** https://devs-foundation.github.io/gerador-senhas/
+**Live:** https://devs-foundation.github.io/password-generator/
 
 ## Features
 

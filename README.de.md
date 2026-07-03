@@ -6,7 +6,7 @@ Ein **sicherer Passwort-Generator in einer einzigen Datei**, der zu 100% in dein
 
 <p align="center"><img src="preview.jpg" alt="Passwort-Generator — Dev's Foundation" width="340"></p>
 
-**Live:** https://devs-foundation.github.io/gerador-senhas/
+**Live:** https://devs-foundation.github.io/password-generator/
 
 ## Funktionen
 

@@ -6,7 +6,7 @@ Um **gerador de senhas seguro, num único ficheiro**, que corre 100% no teu brow
 
 <p align="center"><img src="preview.jpg" alt="Gerador de Senhas — Dev's Foundation" width="340"></p>
 
-**Ao vivo:** https://devs-foundation.github.io/gerador-senhas/
+**Ao vivo:** https://devs-foundation.github.io/password-generator/
 
 ## Funcionalidades
 
